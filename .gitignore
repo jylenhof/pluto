@@ -12,6 +12,6 @@ pkged.go
 node_modules
 /dist
 
-orb.yml
 venom.*.log
 docs/README.md
+orb.yml

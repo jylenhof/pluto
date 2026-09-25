@@ -5,14 +5,8 @@
   <a href="https://github.com/FairwindsOps/pluto/releases">
     <img src="https://img.shields.io/github/v/release/FairwindsOps/pluto">
   </a>
-  <a href="https://goreportcard.com/report/github.com/FairwindsOps/pluto">
-    <img src="https://goreportcard.com/badge/github.com/FairwindsOps/pluto">
-  </a>
   <a href="https://circleci.com/gh/FairwindsOps/pluto.svg">
     <img src="https://circleci.com/gh/FairwindsOps/pluto.svg?style=svg">
-  </a>
-  <a href="https://insights.fairwinds.com/gh/FairwindsOps/pluto">
-    <img src="https://insights.fairwinds.com/v0/gh/FairwindsOps/pluto/badge.svg">
   </a>
 </div>
 
@@ -47,6 +41,44 @@ Want to use pluto within your GitHub workflows?
 - name: Use pluto
   run: |
     pluto detect-files -d pkg/finder/testdata
+```
+
+## Notice: Registry Migration and Immutable Images (v5.23.6 → v5.24.0)
+
+Starting with **v5.24.0**:
+
+- Images moved to `us-docker.pkg.dev/fairwinds-ops/oss/pluto`
+- `quay.io/fairwinds/pluto` is deprecated
+
+### Required action
+
+```diff
+- quay.io/fairwinds/pluto:<tag>
++ us-docker.pkg.dev/fairwinds-ops/oss/pluto:<tag>
+```
+
+---
+
+## Immutable and signed images
+
+* Images are now **signed**
+* Tags are **immutable**
+* No more floating tags:
+
+  * `v5`
+  * `v5.23`
+  * `latest`
+
+Use full version tags:
+
+```
+us-docker.pkg.dev/fairwinds-ops/oss/pluto:v<major>.<minor>.<patch>
+```
+
+Or pin by digest:
+
+```
+us-docker.pkg.dev/fairwinds-ops/oss/pluto@sha256:<digest>
 ```
 
 <!-- Begin boilerplate -->
